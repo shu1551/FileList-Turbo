@@ -2876,14 +2876,14 @@ Public Sub 一覧の窓を開く(ByVal 紙 As Worksheet, ByVal 頁 As String, By
     Dim 置き場 As String, 画面 As String, 行文 As String, 選び As String, 版 As String, 一枚 As Worksheet, 初 As Long, i As Long, 今行 As Long, 物 As Variant
     置き場 = ThisWorkbook.Path & "\一覧部品"
     If Len(Dir$(置き場 & "\画面\一覧窓.html")) = 0 Then
-        MsgBox "「一覧部品」フォルダが見つかりません。" & vbCrLf & "このブックと同じ場所に置いてください。" & vbCrLf & vbCrLf & 置き場, vbExclamation, "ファイル一覧"
+        MsgBox "「一覧部品」フォルダが見つかりません。" & vbCrLf & "このブックと同じ場所に置いてください。" & vbCrLf & vbCrLf & 置き場, vbExclamation, "ファイル一覧ターボ"
         Exit Sub
     End If
     窓を片付ける
     If 紙.Name = ActiveSheet.Name Then 今行 = ActiveCell.Row
     窓数 = 0: 窓番 = -1: 窓次 = "": 窓頁 = 頁: 窓閉じ = 0: 窓書いた = False: 窓印 = Format$(Now, "hhnnss")
     行文 = 行を束ねる(紙)
-    If 窓数 = 0 And 頁 = "ls" Then MsgBox "「" & 紙.Name & "」に、めくるファイルがありません。" & vbCrLf & "先に抽出するか、本文検索をしてください。", vbInformation, "ファイル一覧": Exit Sub
+    If 窓数 = 0 And 頁 = "ls" Then MsgBox "「" & 紙.Name & "」に、ファイルがありません。" & vbCrLf & "先に抽出するか、ターボ検索をしてください。", vbInformation, "ファイル一覧ターボ": Exit Sub
     For i = 0 To 窓数 - 1
         If 窓行(i) = 今行 Then 初 = i: Exit For
     Next i
@@ -2905,10 +2905,10 @@ Public Sub 一覧の窓を開く(ByVal 紙 As Worksheet, ByVal 頁 As String, By
     画面 = Replace(画面, "読む部品.js""", "読む部品.js?v=" & 版 & """")
     画面 = Replace(画面, "<!--動き-->", TurboWV2.画面の動き())
     画面 = Replace(画面, "/*ROWS*/", 行文)
-    TurboWV2.フォームを実行 画面, "ファイル一覧", 窓の寸法(Application.Width, 60, 860, 1500), 窓の寸法(Application.Height, 92, 520, 1000), _
+    TurboWV2.フォームを実行 画面, "ファイル一覧ターボ", 窓の寸法(Application.Width, 60, 860, 1500), 窓の寸法(Application.Height, 92, 520, 1000), _
         "'" & Replace(ThisWorkbook.Name, "'", "''") & "'!TB_フォーム.一覧の窓の窓口", Nothing, False, "", 置き場
     窓を片付ける
-    If Len(TurboWV2.最後の誤り) > 0 Then MsgBox "窓を開けませんでした。" & vbCrLf & TurboWV2.最後の誤り, vbExclamation, "ファイル一覧": Exit Sub
+    If Len(TurboWV2.最後の誤り) > 0 Then MsgBox "窓を開けませんでした。" & vbCrLf & TurboWV2.最後の誤り, vbExclamation, "ファイル一覧ターボ": Exit Sub
     ' 見ていたファイルの行へ戻る。シートに書いたときは、書いた「全検索」のほうで
     If 窓書いた Then
         Application.GoTo Sheets("全検索").Range("A1"), True
@@ -2952,7 +2952,7 @@ Public Function 一覧の窓の窓口(ByVal イベント名 As String, ByVal 状
             If Len(補足("__s")) > 0 Then 窓範囲 = 補足("__s")
             答え("__close") = "1"
         Case "__close"
-            ' 本文検索から開いた窓は、閉じるときに結果を「全検索」シートへ書く（画面に、いまの結果を出させてから閉じる）
+            ' ターボ検索から開いた窓は、閉じるときに結果を「全検索」シートへ書く（画面に、いまの結果を出させてから閉じる）
             If 窓閉じ = 0 And 窓頁 = "fd" Then 窓閉じ = 1: 答え("__cancel_close") = "1": TurboWV2.JSを実行 "L.fin();"
         Case "開く"
             写し = 窓道(番) & "\" & 窓名(番)

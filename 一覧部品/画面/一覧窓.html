@@ -1,5 +1,5 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>ファイル一覧</title>
-<!-- 「ファイル一覧」の 中身めくり・本文検索 が開く画面。左は 一覧・検索 の 2 ページ、右はいつもファイルの中身。
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>ファイル一覧ターボ</title>
+<!-- 「ファイル一覧ターボ」の ターボ一覧・ターボ検索 が開く画面。左は 一覧・検索 の 2 ページ、右はいつもファイルの中身。
      一覧と言葉は、開くたびにマクロが ROWS と CONF に入れる。探すのは後ろの係（画面\探す係.js）、字の取り出しは 画面\読む部品.js -->
 <style>
 :root{--ink:#0f172a;--sub:#526072;--bg:#d3e2f3;--line:#8aa6c4;--edge:#4f6d8f;--acc:#1d5fb4;--dark:#0f3b7a;--soft:#dbeafe;}
@@ -116,7 +116,7 @@ button.go:hover:enabled{background:var(--dark);}
  <div class="ro"><h2>設定</h2><button id="cf_x" class="go" style="margin-left:auto">閉じる</button></div>
  <div class="gr">
   <span>字の大きさ</span><div class="ch" id="s_z"><button data-v="1">ふつう</button><button data-v="1.15">大きい</button><button data-v="1.3">もっと大きい</button></div>
-  <span>閉じるとき</span><div><div class="ch" id="s_w"><button data-v="1">結果をシートに書く</button><button data-v="0">書かない</button></div><small>「本文検索」で開いたとき、検索の結果を「全検索」シートに残すかどうかです。</small></div>
+  <span>閉じるとき</span><div><div class="ch" id="s_w"><button data-v="1">結果をシートに書く</button><button data-v="0">書かない</button></div><small>「ターボ検索」で開いたとき、検索の結果を「全検索」シートに残すかどうかです。</small></div>
  </div>
  <h3>使い方</h3>
  <ol><li><b>一覧</b>　左でファイルを選ぶと、右に中身が出ます。↑↓で次へ進みます。</li><li><b>検索</b>　言葉を打つと、名前と本文から探します。選ぶと、右で当たった所に色が付きます。</li><li><b>場所をコピー</b>　＋ を押して選んだファイル（選んでいなければ、出ている全部）の場所をまとめてコピーします。Claude との会話に貼ると、そのファイルを読ませられます。</li></ol>
@@ -145,7 +145,7 @@ async function setScope(name){
   if(name==='*'){ for(const [s] of CONF.sheets)if(s!=='全検索')await rowsOf(s); const seen=new Set(), a=[]; for(const [s] of CONF.sheets)if(s!=='全検索')for(const i of SC[s]){ if(seen.has(R[i].c))continue; seen.add(R[i].c); a.push(i); } SC['*']=a; } else await rowsOf(name);
   scope=name; ids=SC[name]; back=new Map(ids.map(i=>[R[i].c,i])); $('sheet').value=name; sel=null; simOf=-1; vecs=null; title(); if(page!=='ls'||small())need(ids); fill1(true); if(page!=='ls'||S.on)search();
 }
-function title(){ window.__turboTitle?.('ファイル一覧　'+(scope==='*'?'すべてのシート':scope==='全検索'?'前の結果':scope)+'　'+num(ids.length)+' 件'); }
+function title(){ window.__turboTitle?.('ファイル一覧ターボ　'+(scope==='*'?'すべてのシート':scope==='全検索'?'前の結果':scope)+'　'+num(ids.length)+' 件'); }
 
 /* ---- 字を読む。マクロが何本ずつか 1 つにまとめて置き、後ろの係が字に直して覚える ---- */
 const W=[], NW=Math.max(2,Math.min(6,(navigator.hardwareConcurrency||4)>>1)), own=new Map(), LD=new Map(); let qu=[], qp=[], fly=0, pz=0, bno=0, gone=[], all0=0, got0=0, slow=false; const BQ=new Map(), PB=new Map(), RE=new Map(); let rno=0;
@@ -234,7 +234,7 @@ function draw2(fresh){
   if(fresh&&page==='fd'){ if(v2.length)pick2(0,undefined,true); }
 }
 function pick2(p,h,soft){ p=Math.max(0,Math.min(v2.length-1,p)); if(!v2.length)return; l2.cur=p; l2.show(p); l2.paint(); const i=v2[p], s=S.hit.get(i)?.s?.[h]; show(i,s?{a:s.a,k:s.k,w:s.w}:null,soft); }
-/* 結果を「全検索」シートに書く分を、マクロに預ける（本文検索から開いたときは、閉じると書く） */
+/* 結果を「全検索」シートに書く分を、マクロに預ける（ターボ検索から開いたときは、閉じると書く） */
 async function give(n){
   for(let t=0;t<60&&S.want;t++)await zz(25); const my=S.g, l=v2.filter(i=>S.hit.get(i)?.n&&!S.hit.get(i).s).slice(0,5000).map(i=>R[i].c); if(l.length){ snips(l); for(let t=0;t<80&&my===S.g&&l.some(c=>!S.hit.get(back.get(c))?.s);t++)await zz(25); }
   const w=[$('q').value.trim(),$('c_any').value.trim().replace(/[\s\u3000]+/g,'|'),...$('c_not').value.trim().split(/[\s\u3000]+/).filter(Boolean).map(x=>'-'+x)].filter(Boolean).join(' ');
